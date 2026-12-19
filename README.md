@@ -8,6 +8,10 @@ The system integrates image acquisition, reference-based part presence verificat
 
 Anomaly inference supports both CPU and GPU execution. Application modules are compiled using Cython and packaged using PyInstaller for desktop distribution.
 
+## Application Preview
+
+![Application Preview](assets/screenshots/sample.png)
+
 ## Core Functionality
 
 - Image and camera-based inspection.
