@@ -98,3 +98,14 @@ Thumbs.db
 Desktop.ini
 .idea/
 .vscode/
+
+# Visual Studio 2026.
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.ipch
+ipch/

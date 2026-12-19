@@ -6,27 +6,33 @@ build-backend = "setuptools.build_meta"
 name = "anomaly-inspection-desktop-app"
 version = "0.1.0"
 description = "PySide6 desktop app for presence-gated anomaly inspection with Anomalib model support"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
   "numpy>=1.23",
   "opencv-python>=4.8",
   "PyYAML>=6.0",
+  "viva-genicam>=0.13.1,<0.14",
 ]
 
 [project.scripts]
-anomaly-inspection = "anomaly_inspection.desktop.main:main"
-anomaly-inspection-cli = "anomaly_inspection.cli:main"
+anomaly-inspection = "src.main:main"
+anomaly-inspection-cli = "src.cli:main"
 # Compatibility aliases for the existing installed commands.
-inspection-app = "anomaly_inspection.desktop.main:main"
-inspection-cli = "anomaly_inspection.cli:main"
+inspection-app = "src.main:main"
+inspection-cli = "src.cli:main"
 
 [project.optional-dependencies]
+build = [
+  "Cython>=3.2",
+  "PyInstaller>=6.17",
+  "setuptools>=80",
+]
 gui = [
   "PySide6>=6.11",
   "QtAwesome>=1.4",
 ]
 anomaly = [
-  "anomalib",
+  "anomalib>=2.9.1,<2.10",
   "openvino",
   "torch",
   "lightning",
@@ -40,23 +46,24 @@ dev = [
 all = [
   "PySide6>=6.11",
   "QtAwesome>=1.4",
-  "anomalib",
+  "anomalib>=2.9.1,<2.10",
   "openvino",
   "torch",
   "lightning",
   "pytest>=7.0",
 ]
 
+[tool.setuptools]
+include-package-data = false
+
 [tool.setuptools.packages.find]
-where = ["src"]
+include = ["src", "src.*"]
+namespaces = false
 
 [tool.setuptools.package-data]
-anomaly_inspection = [
-  "resources/ui/*.svg",
-  "resources/images/*.png",
-  "resources/images/*.ico",
-]
+"src.database" = ["schema.sql"]
+"src.ui" = ["style.qss", "assets/icons/*.svg", "assets/images/*.png", "assets/images/*.ico"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["."]
 testpaths = ["tests"]
